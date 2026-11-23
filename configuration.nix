@@ -228,7 +228,9 @@
   services.syncthing = {
     enable = true;
     openDefaultPorts = true;
+    systemService = false;
   };
+  systemd.targets.multi-user.wants = [ "syncthing@mox.service" ];
 
   services.tailscale.enable = true;
   networking.nftables.enable = true;
