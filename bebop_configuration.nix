@@ -167,6 +167,31 @@
     ];
   };
 
+  services.upower = {
+    enable = true;
+    usePercentageForPolicy = true;
+    percentageLow = 20;
+    percentageCritical = 5;
+    percentageAction = 4;
+    criticalPowerAction = "Hibernate";
+  };
+
+  services.thermald.enable = true;
+  services.auto-cpufreq = {
+    enable = true;
+    settings = {
+      battery = {
+        governor = "powersave";
+        turbo = "never";
+      };
+      charger = {
+        governor = "performance";
+        turbo = "auto";
+      };
+    };
+  };
+  
+
   # services.openssh.enable = true;
 
   # Open ports in the firewall.
