@@ -87,6 +87,7 @@
       ./ssh/authorized_keys
     ];
     shell = pkgs.fish;
+    linger = true;
   };
 
   # Allow unfree packages
@@ -157,10 +158,10 @@
   virtualisation.docker.enable = true;
   virtualisation.waydroid.enable = true;
 
-  services.syncthing = {
-    enable = true;
-    openDefaultPorts = true;
-  };
+  # services.syncthing = {
+  #   enable = true;
+  #   openDefaultPorts = true;
+  # };
 
   services.tailscale.enable = true;
   # services.strongswan-swanctl = {
