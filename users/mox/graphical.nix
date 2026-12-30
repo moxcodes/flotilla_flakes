@@ -258,13 +258,6 @@ in
     '';
   };
 
-  services.syncthing = {
-    enable = true;
-    extraOptions = [
-      "--home=/home/mox/.config/syncthing"
-    ];
-  };
-
   xdg = {
     enable = true;
     desktopEntries = {

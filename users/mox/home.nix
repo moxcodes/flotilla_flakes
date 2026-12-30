@@ -44,5 +44,11 @@
   home.stateVersion = "22.11";
   programs.home-manager.enable = true;
 
+  services.syncthing = {
+    enable = true;
+    extraOptions = [
+      "--home=/home/mox/.config/syncthing"
+    ];
+  };
 }
 
