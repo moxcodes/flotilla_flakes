@@ -151,6 +151,7 @@
       ./ssh/authorized_keys
     ];
     shell = pkgs.fish;
+    linger = true;
   };
 
   nix.package = pkgs.nixVersions.latest;
@@ -225,12 +226,12 @@
   virtualisation.docker.enable = true;
   virtualisation.waydroid.enable = true;
 
-  services.syncthing = {
-    enable = true;
-    openDefaultPorts = true;
-    systemService = false;
-  };
-  systemd.targets.multi-user.wants = [ "syncthing@mox.service" ];
+  # services.syncthing = {
+  #   enable = true;
+  #   openDefaultPorts = true;
+  #   systemService = false;
+  # };
+  # systemd.targets.multi-user.wants = [ "syncthing@mox.service" ];
 
   services.tailscale.enable = true;
   networking.nftables.enable = true;
