@@ -11,6 +11,7 @@
   boot.initrd.availableKernelModules = [ "xhci_pci" "thunderbolt" "nvme" "uas" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
+  boot.kernelParams = [ "hibernate.compressor=lz4" "hibernate=nocompress" ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =

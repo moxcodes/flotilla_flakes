@@ -56,6 +56,9 @@
   systemd.services.tailscaled.serviceConfig.Environment = [
     "TS_DEBUG_FIREWALL_MODE=nftables"
   ];
+  systemd.sleep.settings.Sleep = {
+    HibernateMode = "shutdown";
+  };
 
   services.blueman.enable = true;
   hardware.graphics.enable = true;
@@ -105,6 +108,7 @@
     git
     glib
     tuigreet
+    framework-tool
     gparted
     lm_sensors
     lshw
@@ -114,9 +118,11 @@
     rustc
     sshfs
     sshfs-fuse
+    strongswan
     sway
     xorg.xhost
     vim
+    waypipe
     wget   
   ];
 
@@ -157,6 +163,27 @@
   };
 
   services.tailscale.enable = true;
+  # services.strongswan-swanctl = {
+  #   enable = true;
+  #   swanctl = {
+  #     secrets = { # Maybe just inferred?
+  #     };
+  #     connections = { # TODO
+  #       wayfarer = {
+  #         remote_addrs = [ "100.72.168.28" ];
+  #         local = {
+  #           auth = "pubkey";
+  #           certs = "bebop-cert.pem";
+  #         };
+  #         remote = {
+  #           auth = "pubkey";
+  #           id = "CN=100.72.168.28"
+  #         }
+  #       };
+  #     };
+  #   };
+  # };
+  
   networking.nftables.enable = true;
   networking.firewall = {
     enable = true;
@@ -177,21 +204,20 @@
   };
 
   services.thermald.enable = true;
-  services.auto-cpufreq = {
+  services.tlp = {
     enable = true;
     settings = {
-      battery = {
-        governor = "powersave";
-        turbo = "never";
-      };
-      charger = {
-        governor = "performance";
-        turbo = "auto";
-      };
+      CPU_SCALING_GOVERNOR_ON_AC = "performance";
+      CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
+
+      CPU_MIN_PERF_ON_AC = 0;
+      CPU_MAX_PERF_ON_AC = 100;
+      CPU_MIN_PERF_ON_BAT = 0;
+      CPU_MAX_PERF_ON_BAT = 20;
+
+      # Framework laptops don't respond to tlp battery limits
     };
   };
-  
-
   # services.openssh.enable = true;
 
   # Open ports in the firewall.
